@@ -1,0 +1,315 @@
+@import "tailwindcss";
+
+/* ── Design tokens (Tailwind v4 CSS-based config) ── */
+@theme {
+  --color-brand-blue:      #006BFF;
+  --color-brand-blue-dark: #0052CC;
+  --color-brand-green:     #07794C;
+  --color-brand-green-light: #36B37E;
+  --color-brand-stipend-green: #36B37E;
+  --color-brand-apply-red: #E53935;
+  --color-brand-new-orange: #FF6B35;
+
+  --color-card-border:    #E0E0E0;
+  --color-card-border-hover: #006BFF;
+  --color-card-bg:        #FFFFFF;
+
+  --color-page-bg:        #F7F7F7;
+
+  --color-text-primary:   #333333;
+  --color-text-secondary: #666666;
+  --color-text-muted:     #999999;
+
+  --font-family-sans: 'Inter', system-ui, sans-serif;
+
+  --shadow-card:       0 1px 4px rgba(0,0,0,0.08);
+  --shadow-card-hover: 0 4px 16px rgba(0,0,0,0.12);
+}
+
+/* ── Base resets ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-family-sans);
+  background-color: var(--color-page-bg);
+  color: var(--color-text-primary);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Page Layout & Grid ── */
+.page-layout {
+  display: flex;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 16px;
+  gap: 32px;
+}
+@media (max-width: 1023px) {
+  .page-layout {
+    flex-direction: column;
+    padding: 16px;
+    gap: 20px;
+  }
+}
+
+.sidebar {
+  width: 280px;
+  flex-shrink: 0;
+}
+@media (max-width: 1023px) {
+  .sidebar {
+    display: none;
+  }
+}
+
+.results-area {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ── Internship Card & Child Styles ── */
+.card {
+  background-color: var(--color-card-bg);
+  border: 1px solid var(--color-card-border);
+  border-radius: 8px; /* rounded-lg */
+  padding: 24px; /* expanded to p-6 equivalent for visual breathing space */
+  box-shadow: var(--shadow-card);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+}
+.card:hover {
+  border-color: var(--color-card-border-hover);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.stipend-high {
+  color: #36B37E;
+  font-weight: 500;
+}
+
+.apply-by-urgent {
+  color: #E53935;
+  font-weight: 500;
+}
+
+.badge-actively-hiring {
+  background-color: #E8F5EE;
+  color: #07794C;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.badge-new {
+  background-color: #FFF0EB;
+  color: #FF6B35;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.perk-pill {
+  background-color: #F5F5F5;
+  color: #666666;
+  font-size: 12px;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+}
+
+.apply-btn {
+  background-color: #006BFF;
+  color: white;
+  padding: 8px 20px; /* px-5 py-2 */
+  border-radius: 6px; /* rounded-md */
+  font-weight: 600;
+  font-size: 0.875rem;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+.apply-btn:hover {
+  background-color: #0052CC;
+}
+
+/* ── Form Controls & Filters ── */
+.filter-checkbox {
+  accent-color: #006BFF;
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  border: 1px solid #d1d5db;
+  cursor: pointer;
+}
+
+/* Chips & Active Filters */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 10px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 500;
+}
+.chip-blue   { background-color: #EBF3FF; color: var(--color-brand-blue); }
+.chip-green  { background-color: #E8F5EE; color: #07794C; }
+.chip-orange { background-color: #FFF0EB; color: #FF6B35; }
+.chip-gray   { background-color: #F5F5F5; color: #666666; }
+
+.filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  font-size: 13px;
+  font-weight: 500;
+  background-color: var(--color-brand-blue);
+  color: white;
+  cursor: pointer;
+  border: none;
+  transition: background-color 0.15s;
+}
+.filter-pill:hover {
+  background-color: var(--color-brand-blue-dark);
+}
+
+/* Sidebar Wrapper styles */
+.sidebar-section {
+  background: white;
+  border-radius: 8px;
+  border: 1px solid var(--color-card-border);
+  box-shadow: var(--shadow-card);
+  padding: 16px;
+  margin-bottom: 12px;
+}
+.sidebar-section-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ── Scrollbars ── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* ── Skeleton Shimmer Animation ── */
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite linear;
+  border-radius: 6px;
+  display: block;
+}
+
+/* Preserve old classes mapping to the new shimmer to avoid breaking other skeletons */
+.skeleton {
+  composes: skeleton-shimmer;
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite linear;
+  border-radius: 6px;
+  display: block;
+}
+
+/* ── Mobile Filter FAB ── */
+.mobile-filter-fab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 30;
+  padding: 0.75rem 1.25rem;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #006BFF 0%, #0052CC 100%);
+  color: white;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  border: none;
+  box-shadow: 0 10px 25px -5px rgba(0, 107, 255, 0.4), 0 8px 16px -6px rgba(0, 107, 255, 0.3);
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
+}
+
+@media (min-width: 1024px) {
+  .mobile-filter-fab {
+    display: none;
+  }
+}
+
+.mobile-filter-fab:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 12px 30px -5px rgba(0, 107, 255, 0.5), 0 10px 20px -6px rgba(0, 107, 255, 0.4);
+}
+
+.mobile-filter-fab:active {
+  transform: translateY(1px) scale(0.97);
+  box-shadow: 0 5px 15px -3px rgba(0, 107, 255, 0.4);
+}
+
+.fab-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  padding: 0 0.25rem;
+  border-radius: 9999px;
+  background-color: #e63946;
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin-left: 0.25rem;
+  border: 1.5px solid white;
+}
